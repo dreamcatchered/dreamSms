@@ -1,45 +1,39 @@
 # Python
 __pycache__/
 *.py[cod]
-*.pyo
+*$py.class
+*.so
+.Python
 venv/
 env/
-.venv/
+ENV/
+.venv
 
-# Environment
-.env
-
-# Databases
+# Database
 *.db
 *.sqlite
 *.sqlite3
-instance/
 
-# Logs
-*.log
-
-# Sessions & auth
-*.session
-*.session-journal
+# Runtime data
 admin_sessions/
-sessions/
+logs/
+backups/
+*.bak_*
 
-# Uploads & temp
-uploads/
-temp_uploads/
-
-# Cookies
-*cookies.txt
-
-# Secrets & sensitive
-registration_results.json
-proxy_rules.json
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
 
 # OS
 .DS_Store
 Thumbs.db
 
-# IDE
-.idea/
-.vscode/
+# Logs
+*.log
+
+# Environment
+.env
 

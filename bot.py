@@ -21,15 +21,20 @@ from flask_cors import CORS
 from flask_session import Session
 import telebot
 from telebot import types
+import telebot.apihelper as apihelper
 from functools import wraps
 
 # Конфигурация
-BOT_TOKEN = os.environ.get("BOT_TOKEN", "YOUR_BOT_TOKEN_HERE")
-ADMIN_ID = int(os.environ.get('ADMIN_ID', '0'))
+BOT_TOKEN = os.environ.get("BOT_TOKEN", "")
+ADMIN_ID = 669994046
 FLASK_PORT = 5026
 DB_FILE = "dreamsms.db"
 
 # Инициализация
+TELEGRAM_API_BASE = os.environ.get('TELEGRAM_API_BASE', 'https://api.telegram.org')
+apihelper.API_URL = f'{TELEGRAM_API_BASE}/bot{{0}}/{{1}}'
+apihelper.FILE_URL = f'{TELEGRAM_API_BASE}/file/bot{{0}}/{{1}}'
+apihelper.proxy = None
 bot = telebot.TeleBot(BOT_TOKEN, threaded=True)
 app = Flask(__name__)
 CORS(app)
@@ -46,7 +51,7 @@ Session(app)
 
 # DreamID SSO Configuration for admin panel
 DREAMID_CLIENT_ID = os.environ.get('DREAMID_CLIENT_ID', 'sms_admin')
-DREAMID_CLIENT_SECRET = os.environ.get('DREAMID_CLIENT_SECRET', 'YOUR_DREAMID_CLIENT_SECRET_HERE')
+DREAMID_CLIENT_SECRET = os.environ.get('DREAMID_CLIENT_SECRET', '')
 DREAMID_AUTH_URL = os.environ.get('DREAMID_AUTH_URL', 'https://auth.dreampartners.online')
 ALLOWED_USERNAME = 'dreamcatch_r'
 ALLOWED_TELEGRAM_ID = 669994046
@@ -334,14 +339,21 @@ def start(message):
     """Команда /start"""
     user_id = message.from_user.id
     command_text = message.text or ''
-    
+
+    # Проверка на QR вход (qr_<token>)
+    if '/start qr_' in command_text:
+        token = command_text.split('qr_', 1)[1].strip()
+        if token:
+            handle_qr_login(message, token)
+            return
+
     # Проверка на быстрый вход
     if command_text.startswith('/start quick_login_'):
         token = command_text.replace('/start quick_login_', '').strip()
         if token:
             handle_quick_login(message, token)
             return
-    
+
     # Проверка, зарегистрирован ли пользователь
     conn = get_db()
     c = conn.cursor()
@@ -558,6 +570,104 @@ def handle_quick_login(message, token):
             parse_mode='HTML'
         )
 
+def handle_qr_login(message, token):
+    """Обработка входа по QR-коду"""
+    user_id = message.from_user.id
+
+    # Проверяем, зарегистрирован ли пользователь
+    conn = get_db()
+    c = conn.cursor()
+    c.execute("SELECT * FROM users WHERE user_id = ?", (user_id,))
+    user = c.fetchone()
+    conn.close()
+
+    if not user:
+        # Не зарегистрирован - предлагаем регистрацию
+        markup = types.ReplyKeyboardMarkup(resize_keyboard=True, one_time_keyboard=True)
+        button = types.KeyboardButton("📱 Отправить номер телефона", request_contact=True)
+        markup.add(button)
+
+        # Сохраняем токен для последующего использования
+        conn = get_db()
+        c = conn.cursor()
+        try:
+            c.execute("""
+                INSERT OR REPLACE INTO quick_login_pending (user_id, token, created_at)
+                VALUES (?, ?, datetime('now'))
+            """, (user_id, token))
+            conn.commit()
+        except sqlite3.OperationalError:
+            c.execute("""
+                CREATE TABLE IF NOT EXISTS quick_login_pending (
+                    user_id INTEGER PRIMARY KEY,
+                    token TEXT NOT NULL,
+                    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+                )
+            """)
+            c.execute("INSERT INTO quick_login_pending (user_id, token) VALUES (?, ?)", (user_id, token))
+            conn.commit()
+        conn.close()
+
+        bot.send_message(
+            message.chat.id,
+            "🌟 <b>Для входа по QR-коду нужна регистрация</b>\n\n"
+            "📱 <b>Отправьте свой номер телефона:</b>",
+            parse_mode='HTML',
+            reply_markup=markup
+        )
+        return
+
+    # Пользователь зарегистрирован - выполняем вход
+    auth_base_url = os.environ.get('AUTH_BASE_URL', 'https://auth.dreampartners.online')
+    auth_api_url = f"{auth_base_url}/api/quick-login/verify"
+
+    try:
+        telegram_username = message.from_user.username or None
+        first_name = user['first_name'] if user['first_name'] else message.from_user.first_name or None
+
+        response = requests.post(
+            auth_api_url,
+            json={
+                "token": token,
+                "user_id": user_id,
+                "phone": user['phone_number'],
+                "telegram_username": telegram_username,
+                "first_name": first_name
+            },
+            timeout=10
+        )
+
+        if response.status_code == 200:
+            data = response.json()
+            if data.get('success'):
+                # Успешный вход - показываем галочку
+                bot.send_message(
+                    message.chat.id,
+                    "✅ <b>Вход выполнен успешно!</b>\n\n"
+                    "Вы вошли в dreamID. Можете вернуться на сайт.",
+                    parse_mode='HTML'
+                )
+            else:
+                error = data.get('error', 'Неизвестная ошибка')
+                bot.send_message(
+                    message.chat.id,
+                    f"❌ <b>Ошибка:</b> {escape_html(error)}",
+                    parse_mode='HTML'
+                )
+        else:
+            bot.send_message(
+                message.chat.id,
+                "❌ Ошибка сервера. Попробуйте позже.",
+                parse_mode='HTML'
+            )
+    except Exception as e:
+        print(f"[QR Login] Error: {e}")
+        bot.send_message(
+            message.chat.id,
+            "❌ Ошибка при входе. Попробуйте еще раз.",
+            parse_mode='HTML'
+        )
+
 @bot.message_handler(content_types=['contact'])
 def handle_contact(message):
     """Обработка контакта при регистрации"""
@@ -728,6 +838,225 @@ def complete_quick_login_after_registration(message, token, phone):
             "Вы можете использовать обычный вход через SMS коды на сайте.",
             parse_mode='HTML'
         )
+
+@bot.message_handler(content_types=['photo'])
+def handle_photo(message):
+    """Обработка фото с QR-кодом для входа"""
+    user_id = message.from_user.id
+
+    # Удаляем фото с QR-кодом из чата
+    try:
+        bot.delete_message(message.chat.id, message.message_id)
+    except Exception as e:
+        print(f"[QR] Could not delete photo: {e}")
+
+    # Проверяем, зарегистрирован ли пользователь
+    conn = get_db()
+    c = conn.cursor()
+    c.execute("SELECT * FROM users WHERE user_id = ?", (user_id,))
+    user = c.fetchone()
+    conn.close()
+
+    if not user:
+        bot.send_message(
+            message.chat.id,
+            "❌ Вы не зарегистрированы. Отправьте /start для регистрации.",
+            parse_mode='HTML'
+        )
+        return
+
+    # Пытаемся скачать и распознать QR-код
+    try:
+        # Получаем file_id самого большого фото
+        file_id = message.photo[-1].file_id
+        file_info = bot.get_file(file_id)
+        downloaded_file = bot.download_file(file_info.file_path)
+
+        # Сохраняем во временный файл
+        import tempfile
+        import os
+        with tempfile.NamedTemporaryFile(suffix='.jpg', delete=False) as tmp:
+            tmp.write(downloaded_file)
+            tmp_path = tmp.name
+
+        # Пытаемся распознать QR-код
+        qr_data = decode_qr_from_file(tmp_path)
+
+        # Удаляем временный файл
+        os.unlink(tmp_path)
+
+        if not qr_data:
+            bot.send_message(
+                message.chat.id,
+                "❌ Не удалось распознать QR-код. Убедитесь, что фото четкое.",
+                parse_mode='HTML'
+            )
+            return
+
+        print(f"[QR Login] Decoded QR data: {qr_data}")
+
+        # Извлекаем токен из QR-кода
+        token = None
+
+        # 1) Прямой формат: qr_<token>
+        if qr_data.startswith('qr_'):
+            token = qr_data[3:]
+        # 2) Ссылка на бота: https://t.me/dream_smsbot?start=qr_<token>
+        elif 'qr_' in qr_data and 'dream_smsbot' in qr_data:
+            token = qr_data.split('qr_', 1)[1].strip()
+        # 3) Это URL (короткая ссылка) - нужно перейти по редиректу
+        elif qr_data.startswith('http://') or qr_data.startswith('https://'):
+            try:
+                print(f"[QR Login] Following redirect for: {qr_data}")
+                # Не следуем редиректам чтобы получить Location header
+                resp = requests.head(qr_data, allow_redirects=False, timeout=5)
+                if resp.status_code in (301, 302, 303, 307, 308):
+                    final_url = resp.headers.get('Location', '')
+                    print(f"[QR Login] Redirected to: {final_url}")
+                else:
+                    # Попробуем GET с allow_redirects
+                    resp = requests.get(qr_data, allow_redirects=True, timeout=5)
+                    final_url = resp.url
+                    print(f"[QR Login] Final URL: {final_url}")
+
+                # Теперь парсим токен из финальной ссылки
+                if 'qr_' in final_url and 'dream_smsbot' in final_url:
+                    token = final_url.split('qr_', 1)[1].strip()
+                elif 'start=qr_' in final_url:
+                    token = final_url.split('start=qr_', 1)[1].strip()
+            except Exception as e:
+                print(f"[QR Login] Error following redirect: {e}")
+
+        if not token:
+            bot.send_message(
+                message.chat.id,
+                "❌ Это не QR-код для входа в dreamID.",
+                parse_mode='HTML'
+            )
+            return
+
+        if not token:
+            bot.send_message(
+                message.chat.id,
+                "❌ Не удалось извлечь токен из QR-кода.",
+                parse_mode='HTML'
+            )
+            return
+
+        # Показываем "Обработка..."
+        processing_msg = bot.send_message(
+            message.chat.id,
+            "⏳ <b>Обработка...</b>",
+            parse_mode='HTML'
+        )
+
+        # Вызываем API auth для верификации
+        auth_base_url = os.environ.get('AUTH_BASE_URL', 'https://auth.dreampartners.online')
+        auth_api_url = f"{auth_base_url}/api/quick-login/verify"
+
+        telegram_username = message.from_user.username or None
+        first_name = user['first_name'] if user['first_name'] else message.from_user.first_name or None
+
+        response = requests.post(
+            auth_api_url,
+            json={
+                "token": token,
+                "user_id": user_id,
+                "phone": user['phone_number'],
+                "telegram_username": telegram_username,
+                "first_name": first_name
+            },
+            timeout=10
+        )
+
+        if response.status_code == 200:
+            data = response.json()
+            if data.get('success'):
+                # Заменяем "Обработка..." на "Успешный вход!"
+                try:
+                    bot.edit_message_text(
+                        "✅ <b>Вход выполнен успешно!</b>\n\n"
+                        "Вы вошли в dreamID. Можете вернуться на сайт.",
+                        message.chat.id,
+                        processing_msg.message_id,
+                        parse_mode='HTML'
+                    )
+                except:
+                    bot.send_message(
+                        message.chat.id,
+                        "✅ <b>Вход выполнен успешно!</b>\n\n"
+                        "Вы вошли в dreamID. Можете вернуться на сайт.",
+                        parse_mode='HTML'
+                    )
+            else:
+                error = data.get('error', 'Неизвестная ошибка')
+                try:
+                    bot.edit_message_text(
+                        f"❌ <b>Ошибка:</b> {escape_html(error)}",
+                        message.chat.id,
+                        processing_msg.message_id,
+                        parse_mode='HTML'
+                    )
+                except:
+                    bot.send_message(
+                        message.chat.id,
+                        f"❌ <b>Ошибка:</b> {escape_html(error)}",
+                        parse_mode='HTML'
+                    )
+        else:
+            try:
+                bot.edit_message_text(
+                    "❌ Ошибка сервера. Попробуйте позже.",
+                    message.chat.id,
+                    processing_msg.message_id,
+                    parse_mode='HTML'
+                )
+            except:
+                bot.send_message(
+                    message.chat.id,
+                    "❌ Ошибка сервера. Попробуйте позже.",
+                    parse_mode='HTML'
+                )
+
+    except Exception as e:
+        print(f"[QR Login] Error: {e}")
+        import traceback
+        traceback.print_exc()
+        bot.send_message(
+            message.chat.id,
+            "❌ Ошибка при обработке QR-кода. Попробуйте еще раз.",
+            parse_mode='HTML'
+        )
+
+def decode_qr_from_file(file_path):
+    """Декодирование QR-кода из файла"""
+    try:
+        # Пробуем использовать pyzbar
+        from pyzbar.pyzbar import decode
+        from PIL import Image
+        
+        img = Image.open(file_path)
+        decoded_objects = decode(img)
+        
+        for obj in decoded_objects:
+            return obj.data.decode('utf-8')
+        
+        return None
+    except ImportError:
+        print("[QR] pyzbar not installed, trying alternative method")
+        # Альтернативный метод черезopencv
+        try:
+            import cv2
+            img = cv2.imread(file_path)
+            detector = cv2.QRCodeDetector()
+            data, _, _ = detector.detectAndDecode(img)
+            return data if data else None
+        except ImportError:
+            print("[QR] opencv not available")
+            return None
+    except Exception as e:
+        print(f"[QR] Decode error: {e}")
+        return None
 
 def show_main_menu(chat_id):
     """Показ главного меню"""
@@ -1774,9 +2103,24 @@ def api_demo_send():
 
 # Запуск
 def run_bot():
-    """Запуск бота в отдельном потоке"""
-    print("🤖 Запуск Telegram бота...")
-    bot.infinity_polling(none_stop=True)
+    """Запуск бота в отдельном потоке. Никогда не завершается."""
+    print("Запуск Telegram бота...")
+    while True:
+        try:
+            bot.get_me()
+            try:
+                bot.remove_webhook()
+            except Exception:
+                pass
+            bot.infinity_polling(none_stop=True, timeout=30, long_polling_timeout=25)
+        except KeyboardInterrupt:
+            print("Получен KeyboardInterrupt, продолжаю работу")
+            time.sleep(5)
+            continue
+        except Exception as exc:
+            print(f"Ошибка polling: {exc!r}")
+            time.sleep(10)
+            continue
 
 # ==================== ADMIN PANEL ROUTES ====================
 

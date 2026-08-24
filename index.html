@@ -1,0 +1,2139 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>dreamSMS API - Современная документация</title>
+    
+    <!-- Favicon and Icons -->
+    <link rel="icon" type="image/x-icon" href="https://api.dreampartners.online/icons/sms/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="https://api.dreampartners.online/icons/sms/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="https://api.dreampartners.online/icons/sms/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="https://api.dreampartners.online/icons/sms/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="https://api.dreampartners.online/icons/sms/android-chrome-192x192.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="https://api.dreampartners.online/icons/sms/android-chrome-512x512.png">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #F4F4F5;
+            --surface: #FFFFFF;
+            --text-main: #09090B;
+            --text-muted: #71717A;
+            --border: #E4E4E7;
+            --primary: #18181B;
+            --radius: 24px;
+            --radius-sm: 12px;
+            --shadow: 0 10px 40px rgba(0,0,0,0.04);
+            --shadow-lg: 0 20px 40px rgba(0,0,0,0.08);
+            /* Legacy vars for compatibility */
+            --primary-dark: #09090B;
+            --secondary: #18181B;
+            --accent: #18181B;
+            --success: #09090B;
+            --warning: #09090B;
+            --error: #09090B;
+            --dark: #09090B;
+            --dark-light: #18181B;
+            --gray: #71717A;
+            --gray-light: #A1A1AA;
+            --white: #FFFFFF;
+            --bg-primary: #F4F4F5;
+            --bg-secondary: #FAFAFA;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            width: 100%;
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--text-main);
+            background: var(--bg);
+            min-height: 100vh;
+            overflow-x: hidden;
+            width: 100%;
+            max-width: 100%;
+        }
+
+        /* Header */
+        .header {
+            background: var(--primary);
+            color: var(--white);
+            padding: 2rem 0;
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .header-content {
+            text-align: center;
+            position: relative;
+        }
+
+        .logo {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--white);
+        }
+
+        .subtitle {
+            font-size: 1.25rem;
+            opacity: 0.9;
+            margin-bottom: 2rem;
+            font-weight: 400;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        /* Main Content */
+        .main {
+            padding: 3rem 0;
+            width: 100%;
+            box-sizing: border-box;
+            overflow-x: hidden;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 3rem;
+            align-items: start;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            position: sticky;
+            top: 2rem;
+        }
+
+        .nav-card {
+            background: var(--surface);
+            border-radius: var(--radius-sm);
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+        }
+
+        .nav-title {
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--text-main);
+        }
+
+        .nav-list {
+            list-style: none;
+        }
+
+        .nav-item {
+            margin-bottom: 0.5rem;
+        }
+
+        .nav-link {
+            display: block;
+            padding: 0.75rem 1rem;
+            color: var(--text-muted);
+            text-decoration: none;
+            border-radius: var(--radius-sm);
+            transition: all 0.2s ease;
+            font-weight: 500;
+        }
+
+        .nav-link:hover {
+            background: var(--bg);
+            color: var(--text-main);
+        }
+
+        .nav-link.active {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        /* Content */
+        .content {
+            background: var(--surface);
+            border-radius: var(--radius-sm);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            width: 100%;
+            box-sizing: border-box;
+            overflow-wrap: break-word;
+            word-wrap: break-word;
+        }
+
+        .section {
+            margin-bottom: 3rem;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--text-main);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -0.5rem;
+            left: 0;
+            width: 3rem;
+            height: 3px;
+            background: var(--primary);
+            border-radius: 2px;
+        }
+
+        .section-subtitle {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin: 2rem 0 1rem 0;
+            color: var(--text-main);
+        }
+
+        .description {
+            font-size: 1.125rem;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+            line-height: 1.7;
+        }
+
+        /* Cards */
+        .card {
+            background: var(--surface);
+            border-radius: var(--radius-sm);
+            padding: 1.5rem;
+            margin: 1rem 0;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--text-main);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .card-icon {
+            width: 2.5rem;
+            height: 2.5rem;
+            border-radius: 0.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            margin-right: 1rem;
+        }
+
+        .card-icon.primary {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .card-icon.success {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .card-icon.warning {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .card-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        /* Endpoint */
+        .endpoint {
+            background: var(--bg);
+            border-radius: var(--radius-sm);
+            padding: 1rem;
+            margin: 1rem 0;
+            border-left: 4px solid var(--primary);
+        }
+
+        .endpoint-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .method {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 0.375rem;
+            font-weight: 600;
+            font-size: 0.875rem;
+            margin-right: 1rem;
+        }
+
+        .method.post {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .method.get {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .url {
+            font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+            font-size: 1rem;
+            color: var(--text-main);
+            font-weight: 500;
+            word-break: break-all;
+            overflow-wrap: break-word;
+        }
+
+        /* Code blocks */
+        pre {
+            background: var(--primary);
+            color: var(--white);
+            padding: 1.5rem;
+            border-radius: var(--radius-sm);
+            overflow-x: auto;
+            margin: 1rem 0;
+            font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+            font-size: 0.875rem;
+            line-height: 1.5;
+            border: 1px solid var(--border);
+            max-width: 100%;
+            box-sizing: border-box;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        code {
+            font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+            background: var(--bg);
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.25rem;
+            font-size: 0.875rem;
+            color: var(--text-main);
+        }
+
+        pre code {
+            background: transparent;
+            padding: 0;
+            color: var(--white);
+        }
+
+        /* Tables */
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+            background: var(--surface);
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+        }
+
+        .table th {
+            background: var(--primary);
+            color: var(--white);
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .table td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border);
+            color: var(--text-main);
+        }
+
+        .table tr:hover {
+            background: var(--bg);
+        }
+
+        /* Badges */
+        .badge-required {
+            background: var(--primary);
+            color: var(--white);
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.25rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .badge-optional {
+            background: var(--bg);
+            color: var(--text-main);
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.25rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            border: 1px solid var(--border);
+        }
+
+        /* Test Section */
+        .test-section {
+            background: var(--primary);
+            border-radius: var(--radius-sm);
+            padding: 2rem;
+            color: var(--white);
+            margin: 2rem 0;
+        }
+
+        .test-section h2 {
+            color: var(--white);
+            margin-bottom: 1rem;
+        }
+
+        .form-group {
+            margin: 1rem 0;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            font-size: 0.875rem;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: none;
+            border-radius: var(--radius-sm);
+            font-size: 1rem;
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--white);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .form-group input::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .form-group input:focus {
+            outline: none;
+            background: rgba(255, 255, 255, 0.15);
+            border-color: rgba(255, 255, 255, 0.4);
+        }
+
+        button {
+            background: var(--white);
+            color: var(--primary);
+            border: none;
+            padding: 0.75rem 2rem;
+            border-radius: var(--radius-sm);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-block;
+            margin: 0.5rem 0.5rem 0.5rem 0;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            opacity: 0.9;
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        button.secondary {
+            background: transparent;
+            color: var(--white);
+            border: 2px solid var(--white);
+        }
+
+        button.secondary:hover {
+            background: var(--white);
+            color: var(--primary);
+        }
+
+        /* Alerts */
+        .alert {
+            padding: 1rem 1.5rem;
+            border-radius: 0.75rem;
+            margin: 1rem 0;
+            display: none;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .alert-success {
+            background: var(--bg);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+        }
+
+        .alert-error {
+            background: var(--bg);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+        }
+
+        .alert-info {
+            background: var(--bg);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+        }
+
+        /* Features Grid */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .feature {
+            text-align: center;
+            padding: 2rem 1rem;
+            background: var(--surface);
+            border-radius: var(--radius-sm);
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+        }
+
+        .feature:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--text-main);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-main);
+        }
+
+        .feature-description {
+            color: var(--text-muted);
+            font-size: 0.875rem;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--primary);
+            color: var(--white);
+            padding: 3rem 0;
+            text-align: center;
+            margin-top: 4rem;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+
+        .footer-link {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .footer-link:hover {
+            color: var(--white);
+        }
+
+        /* Navigation breadcrumb */
+        .breadcrumb {
+            background: var(--surface);
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 2rem;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .breadcrumb-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.875rem;
+        }
+
+        .breadcrumb-link {
+            color: var(--text-main);
+            text-decoration: none;
+            transition: color 0.3s ease;
+            font-weight: 500;
+        }
+
+        .breadcrumb-link:hover {
+            color: var(--primary);
+            text-decoration: underline;
+        }
+
+        .breadcrumb-separator {
+            color: var(--text-muted);
+        }
+
+        /* Mobile Menu Toggle */
+        .mobile-menu-toggle {
+            display: none;
+            position: fixed;
+            top: 1rem;
+            left: 1rem;
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            border-radius: var(--radius-sm);
+            width: 3rem;
+            height: 3rem;
+            font-size: 1.5rem;
+            cursor: pointer;
+            z-index: 1002;
+            box-shadow: var(--shadow-lg);
+            align-items: center;
+            justify-content: center;
+        }
+
+        .mobile-menu-toggle:active {
+            transform: scale(0.95);
+        }
+
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .mobile-menu-toggle {
+                display: flex;
+            }
+
+            .header {
+                padding-top: 4rem;
+                width: 100%;
+                box-sizing: border-box;
+            }
+
+            .header-content {
+                width: 100%;
+                box-sizing: border-box;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .sidebar {
+                position: fixed;
+                top: 0;
+                left: -100%;
+                width: 85%;
+                max-width: 320px;
+                height: 100vh;
+                background: var(--surface);
+                z-index: 1001;
+                transition: left 0.3s ease;
+                overflow-y: auto;
+                box-shadow: 2px 0 20px rgba(0, 0, 0, 0.3);
+                padding: 1.5rem 1rem;
+                padding-top: 5rem;
+                -webkit-overflow-scrolling: touch;
+            }
+
+            .sidebar.active {
+                left: 0;
+            }
+
+
+
+            .nav-card {
+                position: static;
+                box-shadow: none;
+                border: none;
+                padding: 0;
+                margin-top: 0.5rem;
+            }
+
+            .nav-list {
+                list-style: none;
+                padding: 0;
+                margin: 0;
+            }
+
+            .nav-item {
+                margin-bottom: 0;
+            }
+
+            .nav-title {
+                font-size: 1.25rem;
+                margin-bottom: 1.5rem;
+                padding-bottom: 0.5rem;
+                padding-left: 0;
+                border-bottom: 2px solid var(--border);
+                margin-top: 0;
+            }
+
+            .nav-link {
+                padding: 1rem;
+                font-size: 1rem;
+                margin-bottom: 0.25rem;
+                display: block;
+                -webkit-tap-highlight-color: rgba(99, 102, 241, 0.2);
+                touch-action: manipulation;
+            }
+
+            .nav-link:active {
+                background: var(--bg);
+            }
+
+            .container {
+                padding: 0 1rem;
+                width: 100%;
+                box-sizing: border-box;
+            }
+
+            .main {
+                padding: 2rem 0;
+                width: 100%;
+                box-sizing: border-box;
+            }
+
+            .content {
+                padding: 1.25rem;
+                border-radius: 0.5rem;
+                width: 100%;
+                box-sizing: border-box;
+                overflow-x: hidden;
+            }
+
+            .grid {
+                width: 100%;
+                box-sizing: border-box;
+            }
+
+            .logo {
+                font-size: 2rem;
+            }
+
+            .subtitle {
+                font-size: 1rem;
+            }
+
+            .section-title {
+                font-size: 1.75rem;
+                margin-bottom: 1rem;
+            }
+
+            .section-subtitle {
+                font-size: 1.25rem;
+                margin: 1.5rem 0 1rem 0;
+            }
+
+            .description {
+                font-size: 1rem;
+                line-height: 1.6;
+            }
+
+            .footer {
+                padding: 2rem 0;
+                margin-top: 2rem;
+            }
+
+            .footer-content {
+                padding: 0 1rem;
+            }
+
+            .footer-links {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: center;
+            }
+
+            .footer-link {
+                display: block;
+                padding: 0.5rem 0;
+            }
+
+            .breadcrumb {
+                padding: 0.75rem 0;
+                margin-bottom: 1rem;
+            }
+
+            .breadcrumb-content {
+                padding: 0 1rem;
+                flex-wrap: wrap;
+                font-size: 0.8rem;
+            }
+
+            .table-wrapper {
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+                margin: 1rem 0;
+            }
+
+            .table {
+                font-size: 0.85rem;
+                min-width: 100%;
+                display: table;
+                width: 100%;
+            }
+
+            .table thead {
+                display: none;
+            }
+
+            .table tbody {
+                display: table-row-group;
+            }
+
+            .table tr {
+                display: block;
+                border: 1px solid var(--border);
+                border-radius: var(--radius-sm);
+                margin-bottom: 0.75rem;
+                background: var(--bg);
+                box-shadow: var(--shadow);
+            }
+
+            .table td {
+                display: block;
+                padding: 0.75rem;
+                text-align: left;
+                border: none;
+                border-bottom: 1px solid var(--border);
+                position: relative;
+                padding-left: 38%;
+            }
+
+            .table tr:first-child td:first-child {
+                border-top-left-radius: 0.5rem;
+                border-top-right-radius: 0.5rem;
+            }
+
+            .table tr td:last-child {
+                border-bottom: none;
+                border-bottom-left-radius: 0.5rem;
+                border-bottom-right-radius: 0.5rem;
+            }
+
+            .table td:before {
+                content: attr(data-label);
+                position: absolute;
+                left: 0.75rem;
+                width: 32%;
+                font-weight: 600;
+                color: var(--text-main);
+                top: 0.75rem;
+                font-size: 0.8rem;
+            }
+
+            .table td code {
+                word-break: break-word;
+                white-space: normal;
+                display: inline-block;
+                width: 100%;
+            }
+
+            .endpoint {
+                padding: 0.75rem;
+                margin: 0.75rem 0;
+            }
+
+            .endpoint-header {
+                flex-wrap: wrap;
+                gap: 0.5rem;
+            }
+
+            .method {
+                font-size: 0.75rem;
+                padding: 0.2rem 0.5rem;
+            }
+
+            .url {
+                font-size: 0.8rem;
+                word-break: break-all;
+                line-height: 1.4;
+            }
+
+            pre {
+                font-size: 0.75rem;
+                padding: 0.75rem;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+                line-height: 1.4;
+            }
+
+            code {
+                font-size: 0.75rem;
+                word-break: break-word;
+            }
+
+            .card {
+                padding: 1.25rem;
+                margin: 1rem 0;
+            }
+
+            .card-header {
+                flex-wrap: wrap;
+                margin-bottom: 0.75rem;
+            }
+
+            .card-icon {
+                width: 2rem;
+                height: 2rem;
+                font-size: 1rem;
+            }
+
+            .card-title {
+                font-size: 1.125rem;
+            }
+
+            .test-section {
+                padding: 1.25rem;
+                margin: 1.5rem 0;
+            }
+
+            .form-group {
+                margin: 0.75rem 0;
+            }
+
+            .form-group input {
+                padding: 0.625rem 0.875rem;
+                font-size: 0.95rem;
+            }
+
+            button {
+                padding: 0.625rem 1.5rem;
+                font-size: 0.95rem;
+                width: 100%;
+                margin: 0.5rem 0;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .feature {
+                padding: 1.5rem 1rem;
+            }
+
+            .feature-icon {
+                font-size: 2.5rem;
+            }
+
+            .feature-title {
+                font-size: 1.125rem;
+            }
+
+            .feature-description {
+                font-size: 0.875rem;
+            }
+
+            .badge {
+                font-size: 0.75rem;
+                padding: 0.375rem 0.75rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header {
+                padding: 3rem 0 1.5rem 0;
+            }
+
+            .logo {
+                font-size: 1.5rem;
+            }
+
+            .subtitle {
+                font-size: 0.875rem;
+            }
+
+            .badge {
+                font-size: 0.7rem;
+                padding: 0.3rem 0.6rem;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+            }
+
+            .section-subtitle {
+                font-size: 1.125rem;
+            }
+
+            .content {
+                padding: 1rem;
+                width: 100%;
+                box-sizing: border-box;
+                overflow-x: hidden;
+            }
+
+            .container {
+                width: 100%;
+                max-width: 100%;
+                padding: 0 0.75rem;
+            }
+
+            .main {
+                width: 100%;
+                max-width: 100%;
+            }
+
+            .description {
+                font-size: 0.95rem;
+            }
+
+            pre {
+                font-size: 0.7rem;
+                padding: 0.625rem;
+            }
+
+            .table {
+                font-size: 0.8rem;
+            }
+
+            .table td {
+                padding: 0.625rem;
+                padding-left: 35%;
+            }
+
+            .table td:before {
+                font-size: 0.75rem;
+                width: 30%;
+            }
+
+            .card {
+                padding: 1rem;
+            }
+
+            .endpoint {
+                padding: 0.625rem;
+            }
+
+            .url {
+                font-size: 0.75rem;
+            }
+
+            .mobile-menu-toggle {
+                width: 2.5rem;
+                height: 2.5rem;
+                font-size: 1.25rem;
+            }
+        }
+
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        /* Loading states */
+        .loading {
+            opacity: 0.6;
+            pointer-events: none;
+        }
+
+        .spinner {
+            display: inline-block;
+            width: 1rem;
+            height: 1rem;
+            border: 2px solid transparent;
+            border-top: 2px solid currentColor;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <h1 class="logo">dreamSMS</h1>
+                <p class="subtitle">Современный сервис активации через Telegram</p>
+                <div class="badge">API v2.0 • 2025</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Menu Toggle -->
+    <button class="mobile-menu-toggle" id="mobileMenuToggle" onclick="toggleMobileMenu()">
+        ☰
+    </button>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+        <div class="breadcrumb-content">
+            <a href="/" class="breadcrumb-link">Главная</a>
+            <span class="breadcrumb-separator">/</span>
+            <span>Документация API</span>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="container">
+            <div class="grid">
+                <!-- Sidebar -->
+                <aside class="sidebar" id="sidebar">
+                    <div class="nav-card">
+                        <h3 class="nav-title">Навигация</h3>
+                        <ul class="nav-list">
+                            <li class="nav-item"><a href="#overview" class="nav-link active">Обзор</a></li>
+                            <li class="nav-item"><a href="#quickstart" class="nav-link">Быстрый старт</a></li>
+                            <li class="nav-item"><a href="#endpoints" class="nav-link">API Endpoints</a></li>
+                            <li class="nav-item"><a href="#examples" class="nav-link">Примеры кода</a></li>
+                            <li class="nav-item"><a href="#testing" class="nav-link">Тестирование</a></li>
+                            <li class="nav-item"><a href="#faq" class="nav-link">FAQ</a></li>
+                        </ul>
+                    </div>
+                </aside>
+
+                <!-- Content -->
+                <div class="content">
+                    <!-- Overview -->
+                    <section id="overview" class="section">
+                        <h2 class="section-title">Обзор</h2>
+                        <p class="description">
+                            dreamSMS — это революционный сервис для получения кодов активации прямо в Telegram. 
+                            Забудьте о медленных SMS и получайте коды мгновенно в удобном интерфейсе.
+                        </p>
+
+                        <div class="features">
+                            <div class="feature">
+                                <div class="feature-icon">⚡</div>
+                                <h3 class="feature-title">Мгновенная доставка</h3>
+                                <p class="feature-description">Коды приходят в Telegram за секунды</p>
+                            </div>
+                            <div class="feature">
+                                <div class="feature-icon">🔒</div>
+                                <h3 class="feature-title">Безопасность</h3>
+                                <p class="feature-description">Защита от пробива данных пользователей</p>
+                            </div>
+                            <div class="feature">
+                                <div class="feature-icon">📱</div>
+                                <h3 class="feature-title">Telegram интеграция</h3>
+                                <p class="feature-description">Все коды в одном удобном месте</p>
+                            </div>
+                            <div class="feature">
+                                <div class="feature-icon">🎯</div>
+                                <h3 class="feature-title">OAuth-подобная авторизация</h3>
+                                <p class="feature-description">Регистрация через Telegram бот</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Quick Start -->
+                    <section id="quickstart" class="section">
+                        <h2 class="section-title">Быстрый старт</h2>
+                        
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="card-icon primary">1️⃣</div>
+                                <h3 class="card-title">Регистрация в боте</h3>
+                            </div>
+                            <p>Зарегистрируйтесь в Telegram боте, отправив свой номер телефона:</p>
+                            <p style="margin: 1rem 0; font-size: 1.2em; font-weight: 600;">
+                                <a href="https://t.me/dream_smsbot" target="_blank" style="color: var(--text-main); text-decoration: none; border-bottom: 1px solid var(--border);">@dream_smsbot</a>
+                            </p>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="card-icon success">2️⃣</div>
+                                <h3 class="card-title">Создание сервиса</h3>
+                            </div>
+                            <p>В боте нажмите "👤 Мой профиль" → "➕ Создать сервис" и введите название вашего сервиса.</p>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="card-icon warning">3️⃣</div>
+                                <h3 class="card-title">Получение API ключа</h3>
+                            </div>
+                            <p>После одобрения администратором вы получите уникальный API ключ для доступа к API.</p>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="card-icon primary">4️⃣</div>
+                                <h3 class="card-title">Использование API</h3>
+                            </div>
+                            <p>Интегрируйте наш API в ваш проект и начните получать коды!</p>
+                        </div>
+                    </section>
+
+                    <!-- API Endpoints -->
+                    <section id="endpoints" class="section">
+                        <h2 class="section-title">API Endpoints</h2>
+
+                        <h3 class="section-subtitle">Отправка кода активации</h3>
+                        <div class="endpoint">
+                            <div class="endpoint-header">
+                                <span class="method post">POST</span>
+                                <span class="url">/api/sms/send</span>
+                            </div>
+                        </div>
+                        
+                        <p><strong>Описание:</strong> Отправляет код активации пользователю в Telegram.</p>
+                        
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="card-icon primary">💡</div>
+                                <h3 class="card-title">Важно знать</h3>
+                            </div>
+                            <p>Формат номера не важен! Можно использовать <code>+79991234567</code>, <code>79991234567</code>, <code>8(999)123-45-67</code> — система распознает все форматы.</p>
+                        </div>
+
+                        <h4>Параметры запроса (JSON):</h4>
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Параметр</th>
+                                    <th>Тип</th>
+                                    <th>Обязательный</th>
+                                    <th>Описание</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td data-label="Параметр"><code>api_key</code></td>
+                                    <td data-label="Тип">string</td>
+                                    <td data-label="Обязательный"><span class="badge-required">Да</span></td>
+                                    <td data-label="Описание">Ваш API ключ из бота</td>
+                                </tr>
+                                <tr>
+                                    <td data-label="Параметр"><code>phone</code></td>
+                                    <td data-label="Тип">string</td>
+                                    <td data-label="Обязательный"><span class="badge-required">Да</span></td>
+                                    <td data-label="Описание">Номер телефона</td>
+                                </tr>
+                                <tr>
+                                    <td data-label="Параметр"><code>code</code></td>
+                                    <td data-label="Тип">string</td>
+                                    <td data-label="Обязательный"><span class="badge-required">Да</span></td>
+                                    <td data-label="Описание">6-значный код активации</td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <h4>Пример запроса:</h4>
+                        <pre><code>POST https://sms.dreampartners.online/api/sms/send
+Content-Type: application/json
+
+{
+    "api_key": "ваш_апи_ключ_здесь",
+    "phone": "+79991234567",
+    "code": "123456"
+}</code></pre>
+
+                        <h4>Пример успешного ответа:</h4>
+                        <pre><code>{
+    "success": true,
+    "message": "Code sent successfully"
+}</code></pre>
+
+                        <h3 class="section-subtitle">Проверка кода и получение данных пользователя</h3>
+                        <div class="endpoint">
+                            <div class="endpoint-header">
+                                <span class="method post">POST</span>
+                                <span class="url">/api/sms/verify</span>
+                            </div>
+                        </div>
+                        
+                        <p><strong>Описание:</strong> Проверяет правильность кода. Если передан <code>api_key</code>, возвращает данные пользователя для регистрации в вашем сервисе.</p>
+
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="card-icon success">🔒</div>
+                                <h3 class="card-title">Безопасность</h3>
+                            </div>
+                            <p>Данные пользователя доступны только тому сервису (API ключу), который отправлял код. Это защищает от "пробива" пользователей.</p>
+                        </div>
+
+                        <h4>Параметры запроса (JSON):</h4>
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Параметр</th>
+                                    <th>Тип</th>
+                                    <th>Обязательный</th>
+                                    <th>Описание</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td data-label="Параметр"><code>phone</code></td>
+                                    <td data-label="Тип">string</td>
+                                    <td data-label="Обязательный"><span class="badge-required">Да</span></td>
+                                    <td data-label="Описание">Номер телефона</td>
+                                </tr>
+                                <tr>
+                                    <td data-label="Параметр"><code>code</code></td>
+                                    <td data-label="Тип">string</td>
+                                    <td data-label="Обязательный"><span class="badge-required">Да</span></td>
+                                    <td data-label="Описание">Код из Telegram</td>
+                                </tr>
+                                <tr>
+                                    <td data-label="Параметр"><code>api_key</code></td>
+                                    <td data-label="Тип">string</td>
+                                    <td data-label="Обязательный"><span class="badge-optional">Нет</span></td>
+                                    <td data-label="Описание">Ваш API ключ (для получения данных пользователя)</td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <h4>Пример с получением данных пользователя:</h4>
+                        <pre><code>POST https://sms.dreampartners.online/api/sms/verify
+Content-Type: application/json
+
+{
+    "phone": "+79991234567",
+    "code": "123456",
+    "api_key": "ваш_апи_ключ"
+}
+
+Ответ:
+{
+    "success": true,
+    "message": "Code verified successfully",
+    "user_data": {
+        "user_id": 123456789,
+        "phone": "+79991234567",
+        "username": "ivan_ivanov",
+        "first_name": "Иван",
+        "telegram_username": "ivan_ivanov"
+    }
+}</code></pre>
+
+                        <h3 class="section-subtitle">Получение аватара и данных пользователя</h3>
+                        <div class="endpoint">
+                            <div class="endpoint-header">
+                                <span class="method post">POST</span>
+                                <span class="url">/api/sms/get-avatar</span>
+                            </div>
+                        </div>
+                        
+                        <p><strong>Описание:</strong> Получает аватар пользователя из Telegram по номеру телефона. Также возвращает Telegram username пользователя.</p>
+                        
+                        <h4>Параметры запроса (JSON):</h4>
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Параметр</th>
+                                    <th>Тип</th>
+                                    <th>Обязательный</th>
+                                    <th>Описание</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td data-label="Параметр"><code>phone</code></td>
+                                    <td data-label="Тип">string</td>
+                                    <td data-label="Обязательный"><span class="badge-required">Да</span></td>
+                                    <td data-label="Описание">Номер телефона пользователя</td>
+                                </tr>
+                                <tr>
+                                    <td data-label="Параметр"><code>api_key</code></td>
+                                    <td data-label="Тип">string</td>
+                                    <td data-label="Обязательный"><span class="badge-optional">Нет</span></td>
+                                    <td data-label="Описание">Ваш API ключ (опционально, в заголовке X-API-Key)</td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <h4>Пример запроса:</h4>
+                        <pre><code>POST https://sms.dreampartners.online/api/sms/get-avatar
+Content-Type: application/json
+X-API-Key: ваш_апи_ключ
+
+{
+    "phone": "+79991234567"
+}</code></pre>
+
+                        <h4>Пример успешного ответа:</h4>
+                        <pre><code>{
+    "success": true,
+    "avatar_url": "https://api.telegram.org/file/bot.../avatar.jpg",
+    "username": "ivan_ivanov"
+}</code></pre>
+
+                        <p style="margin-top: 12px; padding: 12px; background: var(--bg-secondary); border-radius: var(--radius-sm); font-size: 14px;">
+                            <strong>💡 Примечание:</strong> Если аватар уже сохранен в базе данных, он возвращается сразу. Если нет, система автоматически получает его из Telegram API и сохраняет для последующих запросов. Поле <code>username</code> всегда возвращается, если пользователь зарегистрирован в боте.
+                        </p>
+
+                        <h3 class="section-subtitle">Проверка статуса API</h3>
+                        <div class="endpoint">
+                            <div class="endpoint-header">
+                                <span class="method get">GET</span>
+                                <span class="url">/api/sms/status</span>
+                            </div>
+                        </div>
+                        
+                        <p><strong>Описание:</strong> Проверяет доступность API.</p>
+                        
+                        <h4>Пример ответа:</h4>
+                        <pre><code>{
+    "success": true,
+    "service": "dreamSMS",
+    "status": "online",
+    "version": "2.0"
+}</code></pre>
+
+                        <h3 class="section-subtitle">Демо режим (без API ключа)</h3>
+                        <div class="endpoint">
+                            <div class="endpoint-header">
+                                <span class="method post">POST</span>
+                                <span class="url">/api/sms/demo/send</span>
+                            </div>
+                        </div>
+                        
+                        <p><strong>Описание:</strong> Отправляет тестовый код без необходимости API ключа. Идеально для проверки работы сервиса.</p>
+                        
+                        <h4>Параметры запроса (JSON):</h4>
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Параметр</th>
+                                    <th>Тип</th>
+                                    <th>Обязательный</th>
+                                    <th>Описание</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td data-label="Параметр"><code>phone</code></td>
+                                    <td data-label="Тип">string</td>
+                                    <td data-label="Обязательный"><span class="badge-required">Да</span></td>
+                                    <td data-label="Описание">Номер телефона (должен быть зарегистрирован в боте)</td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <h4>Пример запроса:</h4>
+                        <pre><code>POST https://sms.dreampartners.online/api/sms/demo/send
+Content-Type: application/json
+
+{
+    "phone": "+79991234567"
+}</code></pre>
+                    </section>
+
+                    <!-- Examples -->
+                    <section id="examples" class="section">
+                        <h2 class="section-title">Примеры кода</h2>
+
+                        <h3 class="section-subtitle">Python - Регистрация через Telegram</h3>
+                        <pre><code>import requests
+import random
+
+API_KEY = "ваш_апи_ключ"
+BASE_URL = "https://sms.dreampartners.online/api/sms"
+
+def register_user_via_telegram(phone):
+    # 1. Генерируем и отправляем код
+    code = str(random.randint(100000, 999999))
+    
+    send_response = requests.post(f"{BASE_URL}/send", json={
+        "api_key": API_KEY,
+        "phone": phone,
+        "code": code
+    })
+    
+    if not send_response.json()["success"]:
+        return {"error": "Не удалось отправить код"}
+    
+    # 2. Пользователь получает код в Telegram и вводит на сайте
+    user_code = input("Введите код из Telegram: ")
+    
+    # 3. Проверяем код и получаем данные пользователя
+    verify_response = requests.post(f"{BASE_URL}/verify", json={
+        "phone": phone,
+        "code": user_code,
+        "api_key": API_KEY  # Получаем данные пользователя!
+    })
+    
+    result = verify_response.json()
+    
+    if result["success"] and "user_data" in result:
+        user = result["user_data"]
+        print(f"Пользователь: {user['first_name']}")
+        print(f"Telegram: @{user['username']}")
+        print(f"Telegram username: {user.get('telegram_username', user['username'])}")
+        
+        # Регистрируем в своей БД
+        # create_user_in_database(user)
+        
+        return user
+    else:
+        return {"error": "Неверный код"}
+
+# Использование
+user = register_user_via_telegram("+79991234567")</code></pre>
+
+                        <h3 class="section-subtitle">JavaScript (Node.js)</h3>
+                        <pre><code>const axios = require('axios');
+
+const API_KEY = 'ваш_апи_ключ';
+const BASE_URL = 'https://sms.dreampartners.online/api/sms';
+
+async function sendActivationCode(phone, code) {
+    const url = `${BASE_URL}/send`;
+    const payload = {
+        api_key: API_KEY,
+        phone: phone,
+        code: code
+    };
+    
+    try {
+        const response = await axios.post(url, payload);
+        return response.data;
+    } catch (error) {
+        console.error('Error:', error.response.data);
+    }
+}
+
+async function getUserAvatar(phone) {
+    const url = `${BASE_URL}/get-avatar`;
+    const payload = { phone: phone };
+    
+    try {
+        const response = await axios.post(url, payload, {
+            headers: { 'X-API-Key': API_KEY }
+        });
+        return response.data;
+    } catch (error) {
+        console.error('Error:', error.response.data);
+    }
+}
+
+// Использование
+sendActivationCode('+79991234567', '123456')
+    .then(result => console.log(result));
+
+// Получение аватара и username
+getUserAvatar('+79991234567')
+    .then(data => {
+        if (data.success) {
+            console.log('Avatar:', data.avatar_url);
+            console.log('Username:', data.username);
+        }
+    });</code></pre>
+
+                        <h3 class="section-subtitle">PHP</h3>
+                        <pre><code>&lt;?php
+function sendActivationCode($phone, $code) {
+    $url = 'https://sms.dreampartners.online/api/sms/send';
+    $data = array(
+        'api_key' => 'ваш_апи_ключ',
+        'phone' => $phone,
+        'code' => $code
+    );
+    
+    $options = array(
+        'http' => array(
+            'header'  => "Content-type: application/json\r\n",
+            'method'  => 'POST',
+            'content' => json_encode($data)
+        )
+    );
+    
+    $context = stream_context_create($options);
+    $result = file_get_contents($url, false, $context);
+    
+    return json_decode($result, true);
+}
+
+// Использование
+$result = sendActivationCode('+79991234567', '123456');
+print_r($result);
+?&gt;</code></pre>
+                    </section>
+
+                    <!-- Testing -->
+                    <section id="testing" class="section">
+                        <h2 class="section-title">Тестирование API</h2>
+                        
+                        <div class="test-section">
+                            <h2>Интерактивное тестирование</h2>
+                            
+                            <!-- Переключатель режимов -->
+                            <div style="margin-bottom: 2rem;">
+                                <button id="demoModeBtn" onclick="switchMode('demo')" class="secondary">Демо режим</button>
+                                <button id="apiModeBtn" onclick="switchMode('api')" class="secondary">API тест</button>
+                            </div>
+
+                            <!-- Демо режим -->
+                            <div id="demoMode">
+                                <p>Проверьте работу сервиса прямо сейчас!</p>
+                                <p><strong>Шаг 1:</strong> Зарегистрируйтесь в боте <a href="https://t.me/dream_smsbot" target="_blank" style="color: var(--white); text-decoration: underline; border-bottom: 1px solid rgba(255,255,255,0.3);">@dream_smsbot</a> с вашим номером телефона<br>
+                                <strong>Шаг 2:</strong> Введите этот же номер ниже, и мы отправим тестовый код в Telegram<br>
+                                <strong>Шаг 3:</strong> Введите полученный код для проверки</p>
+
+                                <div id="testAlert" class="alert"></div>
+
+                                <div class="form-group">
+                                    <label for="testPhone">Номер телефона</label>
+                                    <input type="tel" id="testPhone" placeholder="+79991234567" required>
+                                </div>
+
+                                <button onclick="sendTestCode()">Отправить тестовый код</button>
+
+                                <div id="verifySection" style="display: none;">
+                                    <div class="form-group">
+                                        <label for="testCode">Введите код из Telegram</label>
+                                        <input type="text" id="testCode" placeholder="123456" maxlength="6" required>
+                                    </div>
+                                    <button onclick="verifyTestCode()">Проверить код</button>
+                                </div>
+
+                                <div id="testResult"></div>
+                            </div>
+
+                            <!-- API тест режим -->
+                            <div id="apiMode" style="display: none;">
+                                <p>Профессиональный тест вашего API ключа</p>
+                                <p>Введите свой API ключ и номер для отправки реального кода через ваш сервис</p>
+
+                                <div id="apiAlert" class="alert"></div>
+
+                                <div class="form-group">
+                                    <label for="apiKey">Ваш API ключ</label>
+                                    <input type="text" id="apiKey" placeholder="YOUR_API_KEY" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="apiPhone">Номер телефона</label>
+                                    <input type="tel" id="apiPhone" placeholder="+79991234567" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="apiCode">Код для отправки</label>
+                                    <input type="text" id="apiCode" placeholder="123456" maxlength="6" required>
+                                </div>
+
+                                <button onclick="sendApiCode()">Отправить через API</button>
+
+                                <div id="apiResult" style="margin-top: 2rem; padding: 1.5rem; background: rgba(255,255,255,0.1); border-radius: var(--radius-sm); display: none;">
+                                    <h4 style="margin-top: 0;">Результат API запроса:</h4>
+                                    <pre id="apiResponse" style="background: var(--primary); color: var(--white); padding: 1rem; border-radius: var(--radius-sm); overflow-x: auto; margin: 1rem 0;"></pre>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- FAQ -->
+                    <section id="faq" class="section">
+                        <h2 class="section-title">Часто задаваемые вопросы</h2>
+
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="card-icon primary">?</div>
+                                <h3 class="card-title">Как получить API ключ?</h3>
+                            </div>
+                            <p>Зарегистрируйтесь в Telegram боте <a href="https://t.me/dream_smsbot" target="_blank" style="color: var(--text-main); text-decoration: none; border-bottom: 1px solid var(--border);">@dream_smsbot</a>, создайте сервис и дождитесь одобрения администратором. После одобрения вы получите уникальный API ключ.</p>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="card-icon success">⏰</div>
+                                <h3 class="card-title">Как долго действует код?</h3>
+                            </div>
+                            <p>Коды действительны в течение 10 минут после отправки.</p>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="card-icon warning">🚫</div>
+                                <h3 class="card-title">Есть ли лимиты на количество запросов?</h3>
+                            </div>
+                            <p>Система использует умную адаптивную защиту от злоупотреблений. Для валидных API ключей установлены высокие лимиты, которые позволяют крупным сервисам работать без ограничений. Защита срабатывает только при подозрительной активности.</p>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="card-icon primary">🔧</div>
+                                <h3 class="card-title">Что делать, если код не пришел?</h3>
+                            </div>
+                            <p>Проверьте правильность номера телефона и убедитесь, что вы зарегистрированы в боте с этим номером. Если проблема не решилась, обратитесь в поддержку <a href="https://t.me/dreamcatch_r" target="_blank" style="color: var(--text-main); text-decoration: none; border-bottom: 1px solid var(--border);">@dreamcatch_r</a></p>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <h3>dreamSMS</h3>
+            <p>Современный сервис активации через Telegram</p>
+            <div class="footer-links">
+                <a href="https://t.me/dream_smsbot" class="footer-link" target="_blank">Telegram Бот</a>
+                <a href="https://t.me/dreamcatch_r" class="footer-link" target="_blank">Поддержка</a>
+                <a href="/activate/" class="footer-link">Документация</a>
+            </div>
+            <p style="margin-top: 2rem; opacity: 0.7;">© 2025 dreamSMS. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+    <script>
+        let currentTestPhone = '';
+
+        // Navigation with active state based on scroll
+        const sections = document.querySelectorAll('.section');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        function updateActiveNav() {
+            let current = '';
+            const scrollPos = window.scrollY + 150;
+
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (scrollPos >= sectionTop && scrollPos < sectionTop + sectionHeight) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        }
+
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // Remove active class from all links
+                document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+                
+                // Add active class to clicked link
+                this.classList.add('active');
+                
+                // Scroll to section
+                const targetId = this.getAttribute('href').substring(1);
+                const targetElement = document.getElementById(targetId);
+                if (targetElement) {
+                    targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+                
+                // Закрытие меню на мобильных после клика
+                if (window.innerWidth <= 768) {
+                    setTimeout(() => {
+                        closeMobileMenu();
+                    }, 300);
+                }
+            });
+        });
+
+        // Update active nav on scroll
+        window.addEventListener('scroll', updateActiveNav);
+        updateActiveNav(); // Initial call
+
+        // Mobile menu toggle
+        function toggleMobileMenu() {
+            const sidebar = document.getElementById('sidebar');
+            const toggle = document.getElementById('mobileMenuToggle');
+            
+            const isActive = sidebar.classList.contains('active');
+            
+            if (!isActive) {
+                sidebar.classList.add('active');
+                toggle.textContent = '✕';
+                document.body.style.overflow = 'hidden';
+            } else {
+                closeMobileMenu();
+            }
+        }
+
+        function closeMobileMenu() {
+            const sidebar = document.getElementById('sidebar');
+            const toggle = document.getElementById('mobileMenuToggle');
+            
+            sidebar.classList.remove('active');
+            toggle.textContent = '☰';
+            document.body.style.overflow = '';
+        }
+
+        // Handle window resize
+        window.addEventListener('resize', function() {
+            if (window.innerWidth > 768) {
+                closeMobileMenu();
+            }
+        });
+
+        // Предотвращение случайного закрытия при клике внутри меню
+        const sidebar = document.getElementById('sidebar');
+        if (sidebar) {
+            sidebar.addEventListener('click', function(e) {
+                e.stopPropagation();
+            });
+        }
+
+        // Demo mode functions
+        async function sendTestCode() {
+            const phone = document.getElementById('testPhone').value.trim();
+            const alertDiv = document.getElementById('testAlert');
+            
+            if (!phone) {
+                showAlert('Введите номер телефона!', 'error');
+                return;
+            }
+
+            // Валидация номера
+            if (!/^\+?[0-9]{11,15}$/.test(phone.replace(/\s/g, ''))) {
+                showAlert('Неверный формат номера! Используйте формат: +79991234567', 'error');
+                return;
+            }
+
+            currentTestPhone = phone;
+
+            try {
+                showAlert('⏳ Отправка кода в Telegram...', 'info');
+
+                const response = await fetch('/api/sms/demo/send', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        phone: phone
+                    })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    showAlert('✅ Код отправлен в Telegram бот! Проверьте свои сообщения.', 'success');
+                    document.getElementById('verifySection').style.display = 'block';
+                } else {
+                    if (data.error === 'Phone not registered') {
+                        showAlert('❌ Этот номер не зарегистрирован!\n\n' + (data.message || 'Сначала зарегистрируйтесь в Telegram боте.'), 'error');
+                    } else {
+                        showAlert('❌ Ошибка: ' + (data.error || 'Неизвестная ошибка'), 'error');
+                    }
+                }
+            } catch (error) {
+                showAlert('❌ Ошибка соединения: ' + error.message, 'error');
+            }
+        }
+
+        async function verifyTestCode() {
+            const phone = currentTestPhone || document.getElementById('testPhone').value.trim();
+            const code = document.getElementById('testCode').value.trim();
+
+            if (!phone || !code) {
+                showAlert('Введите номер телефона и код!', 'error');
+                return;
+            }
+
+            try {
+                showAlert('⏳ Проверка кода...', 'info');
+
+                const response = await fetch('/api/sms/verify', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        phone: phone,
+                        code: code
+                    })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    showAlert('🎉 Успех! Код верный. Сервис работает отлично!', 'success');
+                    confetti();
+                    
+                    // Очищаем форму
+                    setTimeout(() => {
+                        document.getElementById('testPhone').value = '';
+                        document.getElementById('testCode').value = '';
+                        document.getElementById('verifySection').style.display = 'none';
+                    }, 3000);
+                } else {
+                    showAlert('❌ Неверный код или срок действия истек (коды действительны 10 минут).', 'error');
+                }
+            } catch (error) {
+                showAlert('❌ Ошибка: ' + error.message, 'error');
+            }
+        }
+
+        function showAlert(message, type) {
+            const alertDiv = document.getElementById('testAlert');
+            alertDiv.className = 'alert alert-' + type;
+            alertDiv.innerHTML = message.replace(/\n/g, '<br>');
+            alertDiv.style.display = 'block';
+
+            setTimeout(() => {
+                alertDiv.style.display = 'none';
+            }, 8000);
+        }
+
+        function confetti() {
+            // Простой эффект конфетти
+            const duration = 3 * 1000;
+            const animationEnd = Date.now() + duration;
+
+            const interval = setInterval(function() {
+                const timeLeft = animationEnd - Date.now();
+
+                if (timeLeft <= 0) {
+                    return clearInterval(interval);
+                }
+
+                // Создаем "звездочки" вместо настоящего конфетти
+                for (let i = 0; i < 3; i++) {
+                    const star = document.createElement('div');
+                    star.textContent = '⭐';
+                    star.style.position = 'fixed';
+                    star.style.left = Math.random() * window.innerWidth + 'px';
+                    star.style.top = '-50px';
+                    star.style.fontSize = '30px';
+                    star.style.transition = 'all 2s ease-in';
+                    star.style.zIndex = '9999';
+                    document.body.appendChild(star);
+                    
+                    setTimeout(() => {
+                        star.style.top = window.innerHeight + 'px';
+                        star.style.opacity = '0';
+                    }, 50);
+                    
+                    setTimeout(() => {
+                        document.body.removeChild(star);
+                    }, 2050);
+                }
+            }, 250);
+        }
+
+        // Переключение режимов
+        function switchMode(mode) {
+            const demoMode = document.getElementById('demoMode');
+            const apiMode = document.getElementById('apiMode');
+            const demoBtn = document.getElementById('demoModeBtn');
+            const apiBtn = document.getElementById('apiModeBtn');
+            
+            if (mode === 'demo') {
+                demoMode.style.display = 'block';
+                apiMode.style.display = 'none';
+                demoBtn.style.background = 'var(--white)';
+                demoBtn.style.color = 'var(--primary)';
+                apiBtn.style.background = 'transparent';
+                apiBtn.style.color = 'var(--white)';
+            } else {
+                demoMode.style.display = 'none';
+                apiMode.style.display = 'block';
+                apiBtn.style.background = 'var(--white)';
+                apiBtn.style.color = 'var(--primary)';
+                demoBtn.style.background = 'transparent';
+                demoBtn.style.color = 'var(--white)';
+            }
+        }
+
+        // API тест функция
+        async function sendApiCode() {
+            const apiKey = document.getElementById('apiKey').value.trim();
+            const phone = document.getElementById('apiPhone').value.trim();
+            const code = document.getElementById('apiCode').value.trim();
+            const alertDiv = document.getElementById('apiAlert');
+            const resultDiv = document.getElementById('apiResult');
+            const responseDiv = document.getElementById('apiResponse');
+            
+            if (!apiKey || !phone || !code) {
+                showApiAlert('Заполните все поля!', 'error');
+                return;
+            }
+
+            // Валидация номера
+            if (!/^\+?[0-9]{11,15}$/.test(phone.replace(/\s/g, ''))) {
+                showApiAlert('Неверный формат номера! Используйте формат: +79991234567', 'error');
+                return;
+            }
+
+            try {
+                showApiAlert('⏳ Отправка кода через API...', 'info');
+
+                const startTime = Date.now();
+                
+                const response = await fetch('/api/sms/send', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        api_key: apiKey,
+                        phone: phone,
+                        code: code
+                    })
+                });
+
+                const endTime = Date.now();
+                const responseTime = endTime - startTime;
+
+                const data = await response.json();
+
+                // Форматируем ответ для красивого отображения
+                const formattedResponse = {
+                    status: response.status,
+                    statusText: response.statusText,
+                    responseTime: responseTime + 'ms',
+                    data: data,
+                    timestamp: new Date().toISOString()
+                };
+
+                responseDiv.textContent = JSON.stringify(formattedResponse, null, 2);
+                resultDiv.style.display = 'block';
+
+                if (data.success) {
+                    showApiAlert('✅ Код успешно отправлен! Проверьте Telegram бот.', 'success');
+                } else {
+                    showApiAlert('❌ Ошибка: ' + (data.error || 'Неизвестная ошибка'), 'error');
+                }
+            } catch (error) {
+                showApiAlert('❌ Ошибка соединения: ' + error.message, 'error');
+                
+                const errorResponse = {
+                    error: error.message,
+                    timestamp: new Date().toISOString()
+                };
+                
+                responseDiv.textContent = JSON.stringify(errorResponse, null, 2);
+                resultDiv.style.display = 'block';
+            }
+        }
+
+        function showApiAlert(message, type) {
+            const alertDiv = document.getElementById('apiAlert');
+            alertDiv.className = 'alert alert-' + type;
+            alertDiv.innerHTML = message.replace(/\n/g, '<br>');
+            alertDiv.style.display = 'block';
+
+            setTimeout(() => {
+                alertDiv.style.display = 'none';
+            }, 8000);
+        }
+
+        // Автофокус при загрузке
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('testPhone').focus();
+            
+            // Анимация появления элементов
+            const elements = document.querySelectorAll('.card, .feature, .section');
+            elements.forEach((el, index) => {
+                setTimeout(() => {
+                    el.classList.add('fade-in-up');
+                }, index * 100);
+            });
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
